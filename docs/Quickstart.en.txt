@@ -1,0 +1,32 @@
+NearPort 2.1.0  |  Windows x64
+
+Send files with one scan
+
+1. Extract the ZIP and open NearPort.exe. Connect your PC and phone to the same trusted private Wi-Fi network.
+2. Drop files on the PC and click Send by QR. Scan the QR with your phone’s camera and open the link in your system browser. Encryption starts automatically.
+3. Compare all six digits. Click Codes match · Allow on the PC only if they match. No typing or phone app is required.
+
+To send from your phone, click Connect on the PC. After pairing, tap Send to PC on the phone, select files and review the incoming list on the PC.
+To try it without a phone, leave the outbox empty and click Try it here. Open the postcard and add a postmark. The demo stays on this PC.
+Use the language control at the top to switch between English and Simplified Chinese. You can change languages during pairing.
+Click Disconnect when done. If you refresh or close the mobile tab, disconnect on the PC and scan a new QR.
+
+Choose the right network
+
+The default link encrypts file contents, names, text, previews and receipts. Your PC serves the initial browser page over HTTP. An active network attacker could replace that code. Matching digits cannot detect a compromised page. Use default scanning only on trusted networks and avoid sensitive transfers with it.
+
+For stronger assurance, open Security before connecting. Export the offline receiver and copy it to the phone through a trusted channel. Use its built-in scanner in a browser that supports local pages. You can also host that unmodified file on a dedicated HTTPS site you control. Some browsers block access to local networks from web pages.
+
+Use only invitations you recognize. Keep QR images private. Decline unfamiliar requests and replace the QR. One device can connect per session. Approval expires after 90 seconds. The PC displays remaining session time. A session lasts at most three hours.
+
+Network addresses, timing and approximate transfer sizes remain observable. Review folders and entire ZIP files before sharing. Downloaded copies cannot be recalled. Plain QR is a separate unencrypted shortcut for short text. To encrypt a note, choose Write text, Add to outbox and Send by QR.
+
+Files and troubleshooting
+
+- Click Inbox to open the actual destination. The default folder is 近岸收件箱 under Downloads. The fallback is %LOCALAPPDATA%\NearPort\收件箱. Incoming text stays until the desktop app closes. Copy anything you want to keep.
+- Send up to 100 files from a phone at once, up to 4 GB per file and 8 GB per batch. Available memory, disk space and browser limits may reduce practical sizes. Keep the tab open and the screen awake.
+- Website previews limit network access and some scripts. If a preview is incomplete, download the original. Save edits before refreshing a shared page.
+- If pairing fails, check that both devices are on the same subnet. Guest Wi-Fi, client isolation and VPNs can interfere. Check local network permissions. Allow NearPort only on a trusted private network. Keep your firewall enabled and heed certificate warnings.
+- NearPort includes its .NET runtime and requires Microsoft Edge WebView2. Get the Evergreen Runtime from Microsoft if it is missing.
+  https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section
+- This build is unsigned. Get it from a trusted source and compare its SHA-256 digest over an independent channel. Press F1 for help. Open the version button for storage paths and third-party notices.

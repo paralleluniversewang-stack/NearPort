@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>NearPort</AssemblyName>
+    <RootNamespace>NearPort</RootNamespace>
+    <Title>NearPort</Title><Description>Encrypted local transfers between Windows and a phone browser</Description>
+    <Product>NearPort</Product><Version>2.1.0</Version>
+    <Company>NearPort</Company>
+    <Authors>NearPort</Authors>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AllowedReferenceRelatedFileExtensions>.none</AllowedReferenceRelatedFileExtensions>
+    <ApplicationIcon Condition="Exists('../build/app.ico')">../build/app.ico</ApplicationIcon>
+    <ApplicationManifest>host/app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+    <NuGetAudit>false</NuGetAudit>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <UseAppHost>true</UseAppHost>
+    <WebPkg>$(MSBuildProjectDirectory)\..\build\deps\webview</WebPkg>
+    <DefineConstants Condition="'$(Probe)' == 'true'">$(DefineConstants);QA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="libsodium" Version="[1.0.23]" />
+    <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(WebPkg)\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll" />
+    <Reference Include="Microsoft.Web.WebView2.WinForms" HintPath="$(WebPkg)\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.WinForms.dll" />
+    <Content Include="$(WebPkg)\runtimes\win-x64\native\WebView2Loader.dll">
+      <Link>WebView2Loader.dll</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory><ExcludeFromSingleFile>false</ExcludeFromSingleFile>
+    </Content>
+    <EmbeddedResource Include="ui\*.html;ui\*.js;ui\*.css;..\build\bundle\*.js;..\build\bundle\*.css" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\build\bundle\notices.txt" LogicalName="notices.txt" />
+    <EmbeddedResource Include="..\build\bundle\sample.html" LogicalName="sample.html" />
+    <EmbeddedResource Include="..\build\bundle\sample-en.html" LogicalName="sample-en.html" />
+    <EmbeddedResource Include="..\build\bundle\receiver.html" LogicalName="receiver.html" />
+    <Compile Include="..\qa\Probe.cs" Condition="'$(Probe)' == 'true'" />
+  </ItemGroup>
+</Project>

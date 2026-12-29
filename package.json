@@ -1,0 +1,21 @@
+{
+  "name": "nearport",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Bilingual encrypted LAN transfers for Windows and a phone browser",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:ui": "node tools/check-ui.cjs",
+    "bundle": "node tools/bundle.cjs"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "lucide": "0.468.0",
+    "playwright": "1.66.0",
+    "postcss": "8.5.35",
+    "qrcode-generator": "1.4.4",
+    "tailwindcss": "3.4.17"
+  }
+}

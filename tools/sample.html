@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>海边的明信片</title>
+<style>
+*{box-sizing:border-box}html{background:#eadfc6;color:#123f41;font:16px "Microsoft YaHei UI","PingFang SC",sans-serif}
+body,h1,p{margin:0}body{padding:clamp(15px,5vw,35px);min-height:100vh;display:grid;place-items:center}
+main{width:min(100%,465px);border-radius:5px;overflow:hidden;box-shadow:0 7px 24px #3e341522;background-color:#fff9e9;background-image:radial-gradient(#97865a29 .7px,transparent .9px);background-size:5px 5px;border:8px solid #fff9e9}
+.art{position:relative;background:#073c40;overflow:hidden}.art svg{display:block;width:100%;height:auto}
+.art span{position:absolute;top:15px;left:16px;color:#abded0;font:600 11px "Trebuchet MS",sans-serif;letter-spacing:.21em}
+section{padding:21px 16px 16px;position:relative}.over{display:flex;align-items:center;justify-content:space-between;font:600 11px "Trebuchet MS",sans-serif;letter-spacing:.16em;color:#356260}
+.over i{height:1px;flex:1;background:#a8b9a7;margin:0 12px}
+h1{font:700 clamp(24px,7vw,33px) STSong,SimSun,serif;line-height:1.6;margin:24px 0 9px;letter-spacing:.05em}
+p{font-size:15px;line-height:2;letter-spacing:.025em}
+.row{display:flex;justify-content:space-between;align-items:center;margin:24px 0 18px;border-top:1px dashed #a4ac94;padding-top:14px;min-height:36px}
+.row small{font:12px Consolas,monospace;letter-spacing:.11em}
+button{font:600 15px "Microsoft YaHei UI","PingFang SC",sans-serif;color:#fffdf4;border:0;background:#05685c;width:100%;min-height:49px;border-radius:10px;cursor:pointer}
+#stamp{position:absolute;right:7%;bottom:85px;transform:rotate(-16deg);width:94px;height:94px;border-radius:50%;border:3px double #b44422;color:#aa371a;display:grid;align-content:center;justify-items:center;background:#fff5dbed;font-size:12px;outline:1.5px solid #b44422;outline-offset:-7px;letter-spacing:.14em}
+#stamp b{font:700 13px Consolas,monospace;letter-spacing:0;padding:2px 3px;border-block:1px solid #bf4a20;margin:3px 0}
+#stamp[hidden]{display:none}#stamp span{font:600 9px "Trebuchet MS",sans-serif}button.marked{background:#e5ebdc;color:#124c45}
+@media(max-width:350px){#stamp{width:86px;height:86px}section{padding:15px 9px 12px}.row{margin-top:31px}p{font-size:14px}}
+@media(min-width:600px) and (max-height:480px){main{width:100%;max-width:830px;display:grid;grid-template-columns:46% auto}.art{display:grid;align-items:center}section{padding:8px 18px}h1{margin:10px 0 2px}.row{margin:18px 0 8px}body{padding:10px}#stamp{bottom:76px;width:84px;height:84px}}
+#locale{position:absolute;top:7px;right:10px;font:600 12px "Segoe UI",sans-serif;width:auto;min-height:30px;min-width:41px;background:#073c40dc;color:#fff;border-radius:9px}
+html[lang=en] h1{letter-spacing:0;font-family:Georgia,serif}
+html[lang=en] p{letter-spacing:0}
+</style>
+</head>
+<body><main data-language="zh-CN">
+<div class="art"><!--HARBOR--><span>NEARPORT</span><button id="locale" type="button">EN</button></div>
+<section><div class="over">POSTCARD<i></i>NO. 001</div>
+<h1>见字如面。</h1>
+<p>寄来一小片海，<br>给今天留个纪念。</p>
+<div class="row"><small id="day"></small></div>
+<div id="stamp" hidden>已到岸<b></b><span>NEARPORT</span></div>
+<button type="button" id="mark" aria-pressed="false">盖上今天的邮戳</button></section>
+</main><script>
+'use strict';
+const now=new Date(), date=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('.');
+document.querySelector('#day').textContent=date;
+document.querySelector('#stamp b').textContent=date;
+const mark=document.querySelector('#mark'),stamp=document.querySelector('#stamp');
+const locale=document.querySelector('#locale');
+let english=document.querySelector('main').dataset.language==='en';
+function render(){
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.title=english?'Seaside postcard':'海边的明信片';
+  locale.textContent=english?'中文':'EN';
+  document.querySelector('h1').textContent=english?'Wish you were here.':'见字如面。';
+  document.querySelector('p').innerHTML=english?'A little sea air<br>to keep for today.':'寄来一小片海，<br>给今天留个纪念。';
+  stamp.firstChild.data=english?'ARRIVED':'已到岸';
+  mark.textContent=english?(stamp.hidden?'Add today’s postmark':'Undo postmark'):(stamp.hidden?'盖上今天的邮戳':'已盖章，点此撤销');
+}
+locale.addEventListener('click',()=>{english=!english;render();});
+render();
+mark.addEventListener('click',()=>{
+  stamp.hidden=!stamp.hidden;mark.classList.toggle('marked',!stamp.hidden);mark.setAttribute('aria-pressed',String(!stamp.hidden));
+  render();
+});
+</script></body></html>
